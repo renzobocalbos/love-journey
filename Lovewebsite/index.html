@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Journey 💕</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Floating Hearts -->
+<div class="hearts">
+    <span>❤️</span><span>💖</span><span>💕</span>
+    <span>💘</span><span>💗</span><span>❤️</span>
+</div>
+
+<!-- Heart Explosion Container -->
+<div id="heartExplosion"></div>
+
+<!-- Background Music -->
+<audio id="bgm" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+<button id="playMusic" onclick="playMusic()" class="music-btn">▶️ Play Music</button>
+
+<header>💕
+
+Our Love Journey 💕</header>
+
+<!-- PHOTO SLIDER -->
+<section class="gallery-section">
+<h2>📸 Our Beautiful Memories</h2>
+<div class="slider">
+    <div class="slide active">
+        <img src="photo1.PNG">
+        <p class="caption">Tagaytay trip, being alone with you feels like home more than any house I have ever been to 💖</p>
+    </div>
+    <div class="slide">
+        <img src="photo2.JPG">
+        <p class="caption">Yael's Bday, I saw how fun you are, how much you love my family, and me</p>
+    </div>
+    <div class="slide">
+        <img src="photo3.jpg">
+        <p class="caption">Our latest pic together, this moment I realize more na you really are the one</p>
+    </div>
+    <div class="slide">
+        <img src="photo4.JPG">
+        <p class="caption">Our sponti trip with the youth, you loved everything about me-my friends, insecurities, flaws, and all</p>
+    </div>
+    <div class="slide">
+        <img src="photo5.jpg">
+        <p class="caption">Our trip sa coffee shop na sarado na, kalbo pa ako niyan kakasagot mo lang niyan sakin nun e</p>
+    </div>
+    <div class="slide">
+        <img src="photo6.JPG">
+        <p class="caption">1/365, so glad I started 2026 with you. PAPAKASALAN KITA!</p>
+    </div>
+</div>
+</section>
+
+<!-- PROPOSAL -->
+<section class="card">
+<h2>💍 Will You Stay With Me Forever?</h2>
+<p>You make my world brighter every single day. 💖</p>
+<div class="proposal-buttons">
+    <button class="yes-btn" onclick="sayYes()">YES 💖</button>
+    <button class="no-btn" onmouseover="moveNoButton()">NO 😢</button>
+</div>
+<p id="proposalMessage"></p>
+</section>
+
+<footer>Made with love by Your Boyfriend 💕</footer>
+
+<script>
+// Slideshow
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+function showSlide() {
+    slides.forEach(slide => slide.classList.remove("active"));
+    slides[index].classList.add("active");
+    index = (index + 1) % slides.length;
+}
+setInterval(showSlide, 5000);
+
+// Proposal
+function sayYes() {
+    document.getElementById("proposalMessage").innerHTML =
+    "You just made me the happiest person alive 😭💖 I love you forever!";
+    explodeHearts();
+}
+
+function moveNoButton() {
+    const noBtn = document.querySelector(".no-btn");
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+// Heart Explosion
+function explodeHearts() {
+    const container = document.getElementById("heartExplosion");
+    for (let i = 0; i < 120; i++) {
+        let heart = document.createElement("span");
+        heart.innerHTML = "💖";
+        heart.classList.add("explosion-heart");
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+        container.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+    }
+}
+
+// Music Autoplay workaround for mobile
+function playMusic() {
+    const bgm = document.getElementById("bgm");
+    bgm.play();
+    document.getElementById("playMusic").style.display = "none";
+}
+</script>
+
+</body>
+</html>
